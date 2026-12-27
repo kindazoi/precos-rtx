@@ -48,7 +48,7 @@ PRODUTOS = [
     },
     {
         "produto": "WD Black SN8100 1TB",
-        "url": "https://www.globaldata.pt/search?q=wd+black+sn8100+1tb&srule=relevancia&sz=96",
+        "url": "https://www.globaldata.pt/search?q=western+digital+black+sn8100&srule=relevancia&sz=96",
         "incluir": r"(?=.*sn\s*8100)(?=.*\b1\s*TB\b)",
         "excluir": ACESSORIOS + r"|caixa|enclosure|adaptador",
         "minimo": 40,
@@ -136,7 +136,7 @@ def normalizar(cfg, brutos):
             "produto": cfg["produto"],
             "loja": LOJA,
             "url": b["url"],
-            "nome": b["nome"][:160],
+            "nome": re.sub(r"^(ver detalhes|adicionar ao carrinho)\s*", "", b["nome"], flags=re.I)[:160],
             "preco": min(precos),  # com desconto, o preço riscado é o maior
             "estado": ler_estado(b["texto"]),
         })
