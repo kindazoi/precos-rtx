@@ -40,17 +40,17 @@ PRODUTOS = [
         "minimo": 300,
     },
     {
-        "produto": "Razer Naga V3 Pro",
-        "url": "https://www.globaldata.pt/search?q=razer+naga+v3+pro&srule=relevancia&sz=96",
-        "incluir": r"naga\s*v3\s*pro",
-        "excluir": ACESSORIOS,
+        "produto": "Samsung 9100 Pro 1TB",
+        "url": "https://www.globaldata.pt/search?q=samsung+9100+pro+1tb&srule=relevancia&sz=96",
+        "incluir": r"(?=.*9100\s*pro)(?=.*\b1\s*TB\b)",
+        "excluir": ACESSORIOS + r"|caixa|enclosure|adaptador",
         "minimo": 40,
     },
     {
-        "produto": "Corsair Scimitar Elite Wireless",
-        "url": "https://www.globaldata.pt/search?q=corsair+scimitar+elite+wireless&srule=relevancia&sz=96",
-        "incluir": r"scimitar.{0,20}elite.{0,30}wireless|scimitar.{0,20}wireless.{0,30}elite",
-        "excluir": ACESSORIOS,
+        "produto": "WD Black SN8100 1TB",
+        "url": "https://www.globaldata.pt/search?q=wd+black+sn8100+1tb&srule=relevancia&sz=96",
+        "incluir": r"(?=.*sn\s*8100)(?=.*\b1\s*TB\b)",
+        "excluir": ACESSORIOS + r"|caixa|enclosure|adaptador",
         "minimo": 40,
     },
 ]
@@ -245,7 +245,10 @@ def detetar_descidas(hist, hoje, atuais):
 # ---------------------------------------------------------------- relatório
 def gerar_relatorio(hist, hoje):
     series = {}
+    ativos = {c["produto"] for c in PRODUTOS}
     for r in sorted(hist, key=lambda r: r["data"]):
+        if r["produto"] not in ativos:
+            continue
         s = series.setdefault(r["url"], {"url": r["url"], "produto": r["produto"], "loja": r["loja"],
                                          "nome": r["nome"], "pontos": []})
         s["nome"] = r["nome"]
